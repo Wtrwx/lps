@@ -1,0 +1,20 @@
+chooseD(k,j)={prod(i=0,j-1,k-i)/j!}
+gen()={
+ my(h='h,d='d,T='T,z='z,k=d+1,r=4/d+2*(d^2-1)/(3*d)*h,A,B,C,F=0,S,V,G,H,beta,gamma,alpha,delta);
+ for(j=0,4,for(i=0,3,if(i+2*j>0,
+   for(l=0,min(j,3-i),if((l+i)%2==1,
+    F+=chooseD(k,2*j)/k*chooseD(k-2*j,i)*(-1)^i*binomial(j,l)*z^(j-l)*r^l/2^j*T^(i+l-1)
+   ))
+ )));
+ S=polcoef(F,0,T);V=polcoef(F,2,T);
+ G=polcoef(subst(S,z,h),1,h);
+ A=polcoef(subst(S,z,h),2,h);
+ B=polcoef(subst(S,z,h),3,h);
+ C=polcoef(subst(deriv(S,z),z,h),1,h);
+ H=subst(subst(deriv(S,z),z,0),h,0);
+ alpha=-A/H;gamma=-subst(subst(V,z,0),h,0)/H;
+ beta=-(B+C*alpha)/H;delta=-(polcoef(subst(V,z,h),1,h)+C*gamma)/H;
+ print(G);print("H=",H);
+ for(i=1,4,my(a=[alpha,gamma,beta,delta][i]);print(a," ",factor(a)," d=4 ",subst(a,d,4)));
+}
+gen()
